@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate Caddy-style directory listing pages for the kmod feed.
+"""Generate Caddy-style directory listing pages for the build-scripts repository.
 
 GitHub Pages has no directory browse, so every directory gets an index.html that
 reproduces the markup/CSS of Caddy's file server browser
@@ -84,7 +84,7 @@ EXTRA_CSS = """
 /* static-hosting extras: the list/grid switch is client side here */
 #listing.grid > table { display: none; }
 #listing:not(.grid) > .gridview { display: none; }
-/* usage instructions block - same markup/css as opkg.cooluc.com */
+/* Repository overview shown below the root directory listing. */
 .readme { margin-left: 50px; margin-right: 50px; }
 .well { background-color: #e8eef4; border-radius: 8px; font-size: 85%; line-height: 1.45; overflow: auto; padding: 12px; max-width: 980px; }
 .code { font-family: 'Lucida Console', 'Ubuntu Mono', Courier, monospace; }
@@ -143,7 +143,7 @@ def page(dir_path, url_path, site_root):
     dirs.sort(key=str.lower)
     files.sort(key=str.lower)
 
-    title = os.path.basename(dir_path) or "kmod.tatalvpai.vip"
+    title = os.path.basename(dir_path) or "build-scripts.tatalvpai.vip"
     if dir_path == site_root:
         title = "build-scripts.tatalvpai.vip"
 
@@ -325,6 +325,7 @@ def main():
     root = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else ".")
     count = 0
     for dirpath, dirnames, _ in os.walk(root):
+        dirnames[:] = [name for name in dirnames if not name.startswith(".")]
         dirnames.sort(key=str.lower)
         rel = os.path.relpath(dirpath, root)
         url = "/" if rel == "." else "/" + rel.replace(os.sep, "/") + "/"
