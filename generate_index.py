@@ -209,7 +209,7 @@ def page(dir_path, url_path, site_root):
 		<meta charset="utf-8">
 		<meta name="color-scheme" content="light dark">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
-		<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+		<link rel="icon" href="https://raw.githubusercontent.com/MinimaxFlora/openwrt_core/main/pages/favicon.ico" type="image/x-icon">
 <style>%(css)s%(extra)s</style>
 </head>
 <body>
