@@ -15,9 +15,9 @@ import urllib.parse
 from datetime import datetime, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-with open(os.path.join(HERE, "pages", "browse.css"), encoding="utf-8") as f:
+with open(os.path.join(HERE, ".github", "pages", "browse.css"), encoding="utf-8") as f:
     CSS = f.read()
-with open(os.path.join(HERE, "pages", "browse.js"), encoding="utf-8") as f:
+with open(os.path.join(HERE, ".github", "pages", "browse.js"), encoding="utf-8") as f:
     JS = f.read()
 
 FOLDER = (
@@ -136,7 +136,7 @@ def page(dir_path, url_path, site_root):
     entries = [
         n for n in sorted(os.listdir(dir_path), key=str.lower)
         if not n.startswith(".")
-        and n not in ("index.html", "CNAME", "favicon.ico")
+        and n not in ("index.html", "CNAME", "favicon.ico", "favicon.svg")
     ]
     dirs = [n for n in entries if os.path.isdir(os.path.join(dir_path, n))]
     files = [n for n in entries if not os.path.isdir(os.path.join(dir_path, n))]
@@ -209,7 +209,7 @@ def page(dir_path, url_path, site_root):
 		<meta charset="utf-8">
 		<meta name="color-scheme" content="light dark">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
-		<link rel="icon" href="/favicon.ico" type="image/x-icon">
+		<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>%(css)s%(extra)s</style>
 </head>
 <body>
