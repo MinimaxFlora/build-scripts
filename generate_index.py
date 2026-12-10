@@ -149,10 +149,7 @@ README_BLOCK = """
                         </article>
                     </div>
                 </div>
-                <div class="readme-foot">
-                    <p>本页面由 GitHub Pages 自动构建，采用 Caddy 风格的目录浏览界面。你可以在下方浏览仓库文件，并直接查看或下载所需脚本。</p>
-                    <p><a href="https://github.com/MinimaxFlora/build-scripts" target="_blank" rel="noopener noreferrer">GitHub 源码仓库</a><span>·</span><a href="https://github.com/MinimaxFlora/build-scripts/commits/master" target="_blank" rel="noopener noreferrer">提交与更新记录</a></p>
-                </div>
+
             </section>"""
 
 FOOTER = """	<footer>
