@@ -85,25 +85,75 @@ EXTRA_CSS = """
 #listing.grid > table { display: none; }
 #listing:not(.grid) > .gridview { display: none; }
 /* Repository overview shown below the root directory listing. */
-.readme { margin-left: 50px; margin-right: 50px; }
-.well { background-color: #e8eef4; border-radius: 8px; font-size: 85%; line-height: 1.45; overflow: auto; padding: 12px; max-width: 980px; }
-.code { font-family: 'Lucida Console', 'Ubuntu Mono', Courier, monospace; }
-@media (prefers-color-scheme: dark) {
-	.well { background-color: #090d11; }
+.readme { margin: 28px 50px 38px; max-width: 1120px; color: var(--text, inherit); }
+.readme-head { max-width: 850px; padding: 8px 0 20px; }
+.readme .eyebrow { margin: 0 0 10px; color: #6b8ca8; font-size: 11px; font-weight: 700; letter-spacing: .16em; }
+.readme h2 { margin: 0 0 12px; font-size: 26px; line-height: 1.25; font-weight: 650; }
+.readme .lead { margin: 0 0 12px; font-size: 16px; line-height: 1.8; font-weight: 550; }
+.readme p { line-height: 1.8; }
+.readme-section { margin-top: 12px; }
+.readme-section h3 { margin: 0 0 14px; padding-bottom: 10px; border-bottom: 1px solid rgba(127, 140, 153, .24); font-size: 16px; }
+.tool-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.tool { min-width: 0; padding: 15px 17px; border: 1px solid rgba(127, 140, 153, .22); border-radius: 8px; background: rgba(127, 140, 153, .045); }
+.tool h4 { margin: 0 0 8px; font-size: 13px; font-weight: 650; overflow-wrap: anywhere; }
+.tool h4 code { font-size: 12px; }
+.tool p { margin: 0; font-size: 13px; line-height: 1.75; opacity: .88; }
+.readme-foot { margin-top: 22px; padding-top: 15px; border-top: 1px solid rgba(127, 140, 153, .24); font-size: 13px; }
+.readme-foot p { margin: 7px 0; }
+.readme-foot span { padding: 0 9px; opacity: .55; }
+@media (max-width: 760px) {
+	.readme { margin: 24px 18px 30px; }
+	.readme h2 { font-size: 22px; }
+	.tool-list { grid-template-columns: 1fr; }
 }
 """
 
 README_BLOCK = """
-            <div class="readme">
-                <br>
-                <h2>OpenWrt Build Scripts</h2>
-                <hr />
-                <p>本仓库收集 OpenWrt / ImmortalWrt 固件构建辅助脚本与维护工具，包含构建环境初始化、LuCI 辅助工具、固件处理及维护脚本。</p>
-                <p>当前页面由 GitHub Pages 自动生成，采用 Caddy 文件服务器目录浏览器风格，可直接浏览和下载仓库中的文件。</p>
-                <p><a href="https://github.com/MinimaxFlora/build-scripts" target="_blank" rel="noopener noreferrer">GitHub 源码仓库</a> ·
-                   <a href="https://github.com/MinimaxFlora/build-scripts/commits/master" target="_blank" rel="noopener noreferrer">更新记录</a></p>
-                <br>
-            </div>"""
+            <section class="readme">
+                <div class="readme-head">
+                    <p class="eyebrow">OPEN SOURCE · NETWORK SYSTEMS</p>
+                    <h2>OpenWrt Build Scripts</h2>
+                    <p class="lead">面向 OpenWrt 与 ImmortalWrt 开发、编译和固件维护的实用脚本集合。</p>
+                    <p>这里整理了固件构建环境准备、LuCI 应用开发辅助、版本发布以及固件解包与重打包等常用工具，帮助开发者减少重复操作，让构建和维护流程更清晰、更高效。</p>
+                </div>
+                <div class="readme-section">
+                    <h3>工具说明</h3>
+                    <div class="tool-list">
+                        <article class="tool">
+                            <h4><code>init_build_environment.sh</code></h4>
+                            <p><strong>构建环境初始化。</strong>检查 Linux 发行版、系统架构与运行权限，并按系统版本配置编译所需的软件源、工具链及依赖环境。</p>
+                        </article>
+                        <article class="tool">
+                            <h4><code>create_acl_for_luci.sh</code></h4>
+                            <p><strong>LuCI 权限文件生成。</strong>扫描 LuCI 应用及其 UCI 配置，为应用生成 rpcd ACL 权限描述文件，也支持指定应用进行手动生成。</p>
+                        </article>
+                        <article class="tool">
+                            <h4><code>create_ucitrack_for_luci.sh</code></h4>
+                            <p><strong>LuCI 配置追踪文件生成。</strong>根据应用的配置文件和 init.d 服务脚本生成 ucitrack 配置，便于配置变更时触发对应服务重载。</p>
+                        </article>
+                        <article class="tool">
+                            <h4><code>convert_translation.sh</code></h4>
+                            <p><strong>中文翻译文件转换。</strong>批量调整 LuCI 翻译文件中的简体中文语言标识及目录、文件命名，将 <code>zh-cn</code> 相关内容转换为 <code>zh_Hans</code>，并同步处理相关 Makefile 引用。</p>
+                        </article>
+                        <article class="tool">
+                            <h4><code>maketag.sh</code></h4>
+                            <p><strong>固件版本发布辅助。</strong>为 ImmortalWrt / LEDE 分支准备指定版本的发布提交与 Git 标签，更新版本信息和下载地址后生成发布标签，并恢复分支默认文件状态。</p>
+                        </article>
+                        <article class="tool">
+                            <h4><code>modify-firmware.sh</code></h4>
+                            <p><strong>固件解包与重打包。</strong>提取固件内核与 SquashFS 根文件系统，方便修改文件系统内容；完成修改后重新打包并生成新的固件镜像。</p>
+                        </article>
+                        <article class="tool">
+                            <h4><code>xiaomi_ssh_calc_pwd.sh</code></h4>
+                            <p><strong>小米设备 SSH 密码计算。</strong>用于根据脚本要求提供的设备信息计算对应的 SSH 登录密码，便于设备调试与维护。</p>
+                        </article>
+                    </div>
+                </div>
+                <div class="readme-foot">
+                    <p>本页面由 GitHub Pages 自动构建，采用 Caddy 风格的目录浏览界面。你可以在下方浏览仓库文件，并直接查看或下载所需脚本。</p>
+                    <p><a href="https://github.com/MinimaxFlora/build-scripts" target="_blank" rel="noopener noreferrer">GitHub 源码仓库</a><span>·</span><a href="https://github.com/MinimaxFlora/build-scripts/commits/master" target="_blank" rel="noopener noreferrer">提交与更新记录</a></p>
+                </div>
+            </section>"""
 
 FOOTER = """	<footer>
 		<a rel="noopener noreferrer" href="https://github.com/MinimaxFlora/build-scripts" target="_blank">GitHub</a> |
@@ -136,7 +186,7 @@ def page(dir_path, url_path, site_root):
     entries = [
         n for n in sorted(os.listdir(dir_path), key=str.lower)
         if not n.startswith(".")
-        and n not in ("index.html", "CNAME", "favicon.ico", "favicon.svg")
+        and n not in ("index.html", "CNAME", "LICENSE", "favicon.ico", "favicon.svg")
     ]
     dirs = [n for n in entries if os.path.isdir(os.path.join(dir_path, n))]
     files = [n for n in entries if not os.path.isdir(os.path.join(dir_path, n))]
